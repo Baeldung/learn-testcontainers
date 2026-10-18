@@ -52,9 +52,7 @@ public class CampaignController {
 
     @GetMapping
     public Collection<CampaignDto> findAll(@RequestParam(name = "name", required = false) String name) {
-        Iterable<Campaign> campaigns = (name == null || name.isBlank())
-            ? this.campaignService.findAll()
-            : this.campaignService.findByName(name);
+        Iterable<Campaign> campaigns = (name == null || name.isBlank()) ? this.campaignService.findAll() : this.campaignService.findByName(name);
         List<CampaignDto> campaignDtos = new ArrayList<>();
         campaigns.forEach(p -> campaignDtos.add(convertToDto(p)));
         return campaignDtos;
