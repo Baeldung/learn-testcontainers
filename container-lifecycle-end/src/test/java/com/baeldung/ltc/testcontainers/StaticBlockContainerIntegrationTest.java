@@ -11,7 +11,7 @@ import redis.clients.jedis.Jedis;
 class StaticBlockContainerIntegrationTest {
 
     static GenericContainer<?> redis = new GenericContainer<>("redis:7-alpine")
-      .withExposedPorts(6379);
+        .withExposedPorts(6379);
 
     static {
         redis.start();

@@ -16,8 +16,8 @@ class LogWaitIntegrationTest {
 
     @Container
     static GenericContainer<?> redis = new GenericContainer<>("redis:7-alpine")
-      .withExposedPorts(6379)
-      .waitingFor(Wait.forLogMessage(".*Ready to accept connections.*\\n", 1));
+        .withExposedPorts(6379)
+        .waitingFor(Wait.forLogMessage(".*Ready to accept connections.*\\n", 1));
 
     @Test
     void givenLogWait_whenSetAndGet_thenReturnsValue() {

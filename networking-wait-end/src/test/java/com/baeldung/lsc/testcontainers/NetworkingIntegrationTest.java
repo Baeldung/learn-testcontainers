@@ -15,7 +15,7 @@ class NetworkingIntegrationTest {
 
     @Container
     static GenericContainer<?> redis = new GenericContainer<>("redis:7-alpine")
-      .withExposedPorts(6379);
+        .withExposedPorts(6379);
 
     @Test
     void givenRedisContainer_whenGetMappedPort_thenConnectsSuccessfully() {

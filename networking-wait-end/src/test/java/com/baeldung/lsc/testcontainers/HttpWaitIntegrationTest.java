@@ -17,8 +17,8 @@ class HttpWaitIntegrationTest {
 
     @Container
     static GenericContainer<?> nginx = new GenericContainer<>("nginx:alpine")
-      .withExposedPorts(80)
-      .waitingFor(Wait.forHttp("/"));
+        .withExposedPorts(80)
+        .waitingFor(Wait.forHttp("/"));
 
     @Test
     void givenHttpWait_whenContainerStarts_thenNginxRespondsWithOK() throws Exception {

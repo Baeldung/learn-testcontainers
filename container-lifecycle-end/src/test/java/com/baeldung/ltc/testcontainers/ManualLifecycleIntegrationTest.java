@@ -13,7 +13,7 @@ import redis.clients.jedis.Jedis;
 class ManualLifecycleIntegrationTest {
 
     static GenericContainer<?> redis = new GenericContainer<>("redis:7-alpine")
-      .withExposedPorts(6379);
+        .withExposedPorts(6379);
 
     @BeforeAll
     static void startContainer() {

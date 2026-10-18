@@ -102,7 +102,7 @@ public class CampaignController {
 
     protected Task convertTaskToEntity(TaskDto dto) {
         Campaign campaign = null;
-        if(dto.campaign() != null) {
+        if (dto.campaign() != null) {
             campaign = new Campaign(dto.campaign().code(), dto.campaign().name(), dto.campaign().description());
             campaign.setId(dto.campaign().id());
         }

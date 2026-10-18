@@ -6,7 +6,7 @@ import org.testcontainers.containers.GenericContainer;
 abstract class RedisContainerBase {
 
     static GenericContainer<?> redis = new GenericContainer<>("redis:7-alpine")
-      .withExposedPorts(6379);
+        .withExposedPorts(6379);
 
     static {
         redis.start();

@@ -12,6 +12,7 @@ import com.baeldung.ltc.service.CampaignService;
 
 @Service
 public class CampaignServiceImpl implements CampaignService {
+
     private CampaignRepository campaignRepository;
 
     public CampaignServiceImpl(CampaignRepository campaignRepository) {
