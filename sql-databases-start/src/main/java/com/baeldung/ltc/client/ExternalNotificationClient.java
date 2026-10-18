@@ -20,8 +20,7 @@ public class ExternalNotificationClient {
     public int notifyCampaignCreated(Campaign campaign) {
         String body = String.format(
             "{\"code\":\"%s\",\"name\":\"%s\"}",
-            campaign.getCode(), campaign.getName()
-        );
+            campaign.getCode(), campaign.getName());
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create(baseUrl + "/notifications/campaigns"))
             .header("Content-Type", "application/json")

@@ -56,7 +56,8 @@ class KafkaContainerIntegrationTest {
 
     @Test
     void givenMultipleMessages_whenProducedAndConsumed_thenAllValuesMatch() {
-        List<Campaign> campaigns = List.of(new Campaign("C1", "Campaign Alpha", "desc"), new Campaign("C2", "Campaign Beta", "desc"), new Campaign("C3", "Campaign Gamma", "desc"));
+        List<Campaign> campaigns = List.of(new Campaign("C1", "Campaign Alpha", "desc"), new Campaign("C2", "Campaign Beta", "desc"),
+            new Campaign("C3", "Campaign Gamma", "desc"));
 
         CampaignEventProducer producer = new CampaignEventProducer(kafkaContainer.getBootstrapServers(), "batch-message-topic");
         campaigns.forEach(producer::publish);

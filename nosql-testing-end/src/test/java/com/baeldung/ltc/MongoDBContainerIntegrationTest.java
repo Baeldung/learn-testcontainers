@@ -46,9 +46,7 @@ class MongoDBContainerIntegrationTest {
                 new Document("code", "C2").append("name", "Campaign 2")
                     .append("description", "About Campaign 2"),
                 new Document("code", "C3").append("name", "Campaign 3")
-                    .append("description", "About Campaign 3")
-            )
-        );
+                    .append("description", "About Campaign 3")));
     }
 
     @Test

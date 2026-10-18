@@ -31,13 +31,13 @@ public class CampaignJdbcRepository {
                 """;
         List<Campaign> results = new ArrayList<>();
         try (Connection conn = DriverManager.getConnection(jdbcUrl, username, password);
-                PreparedStatement stmt = conn.prepareStatement(sql);
-                ResultSet rs = stmt.executeQuery()) {
+             PreparedStatement stmt = conn.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
             while (rs.next()) {
                 Campaign campaign = new Campaign(
-                        rs.getString("code"),
-                        rs.getString("name"),
-                        rs.getString("description"));
+                    rs.getString("code"),
+                    rs.getString("name"),
+                    rs.getString("description"));
                 campaign.setId(rs.getLong("id"));
                 results.add(campaign);
             }
@@ -53,7 +53,7 @@ public class CampaignJdbcRepository {
                 WHERE c.code = ?
                 """;
         try (Connection conn = DriverManager.getConnection(jdbcUrl, username, password);
-                PreparedStatement stmt = conn.prepareStatement(sql)) {
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, campaignCode);
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {

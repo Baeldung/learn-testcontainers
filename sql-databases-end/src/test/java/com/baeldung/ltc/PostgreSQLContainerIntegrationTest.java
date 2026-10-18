@@ -18,17 +18,17 @@ class PostgreSQLContainerIntegrationTest {
 
     @Container
     static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:16-alpine")
-            .withUsername("test_user")
-            .withPassword("test_password")
-            .withDatabaseName("test_db")
-            .withInitScript("init-script.sql");
+        .withUsername("test_user")
+        .withPassword("test_password")
+        .withDatabaseName("test_db")
+        .withInitScript("init-script.sql");
 
     @Test
     void givenSeededDatabase_whenFindingCampaignsWithPendingTasks_thenReturnsTwoCampaigns() throws SQLException {
         CampaignJdbcRepository repository = new CampaignJdbcRepository(
-                postgres.getJdbcUrl(),
-                postgres.getUsername(),
-                postgres.getPassword());
+            postgres.getJdbcUrl(),
+            postgres.getUsername(),
+            postgres.getPassword());
 
         List<Campaign> campaigns = repository.findCampaignsHavingPendingTasks();
 
@@ -38,9 +38,9 @@ class PostgreSQLContainerIntegrationTest {
     @Test
     void givenSeededDatabase_whenCountingTasksForCampaign_thenReturnsCorrectCount() throws SQLException {
         CampaignJdbcRepository repository = new CampaignJdbcRepository(
-                postgres.getJdbcUrl(),
-                postgres.getUsername(),
-                postgres.getPassword());
+            postgres.getJdbcUrl(),
+            postgres.getUsername(),
+            postgres.getPassword());
 
         int count = repository.countTasksForCampaign("C1");
 

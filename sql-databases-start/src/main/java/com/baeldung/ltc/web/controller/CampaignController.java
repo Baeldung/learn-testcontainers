@@ -52,9 +52,7 @@ public class CampaignController {
 
     @GetMapping
     public Collection<CampaignDto> findAll(@RequestParam(name = "name", required = false) String name) {
-        Iterable<Campaign> campaigns = (name == null || name.isBlank())
-            ? this.campaignService.findAll()
-            : this.campaignService.findByName(name);
+        Iterable<Campaign> campaigns = (name == null || name.isBlank()) ? this.campaignService.findAll() : this.campaignService.findByName(name);
         List<CampaignDto> campaignDtos = new ArrayList<>();
         campaigns.forEach(p -> campaignDtos.add(convertToDto(p)));
         return campaignDtos;
@@ -96,7 +94,7 @@ public class CampaignController {
 
     protected Task convertTaskToEntity(TaskDto dto) {
         Campaign campaign = null;
-        if(dto.campaign() != null) {
+        if (dto.campaign() != null) {
             campaign = new Campaign(dto.campaign().code(), dto.campaign().name(), dto.campaign().description());
             campaign.setId(dto.campaign().id());
         }

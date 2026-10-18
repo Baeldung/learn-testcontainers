@@ -9,6 +9,7 @@ import com.baeldung.ltc.service.TaskService;
 
 @Service
 public class TaskServiceImpl implements TaskService {
+
     private TaskRepository taskRepository;
 
     public TaskServiceImpl(TaskRepository taskRepository) {

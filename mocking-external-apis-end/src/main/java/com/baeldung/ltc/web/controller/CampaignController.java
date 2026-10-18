@@ -38,7 +38,7 @@ public class CampaignController {
     @GetMapping(value = "/{id}")
     public CampaignDto findOne(@PathVariable Long id) {
         Campaign entity = campaignService.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         return convertToDto(entity);
     }
 
@@ -52,9 +52,7 @@ public class CampaignController {
 
     @GetMapping
     public Collection<CampaignDto> findAll(@RequestParam(name = "name", required = false) String name) {
-        Iterable<Campaign> campaigns = (name == null || name.isBlank())
-                ? this.campaignService.findAll()
-                : this.campaignService.findByName(name);
+        Iterable<Campaign> campaigns = (name == null || name.isBlank()) ? this.campaignService.findAll() : this.campaignService.findByName(name);
         List<CampaignDto> campaignDtos = new ArrayList<>();
         campaigns.forEach(p -> campaignDtos.add(convertToDto(p)));
         return campaignDtos;
@@ -74,10 +72,10 @@ public class CampaignController {
 
     protected CampaignDto convertToDto(Campaign entity) {
         return new CampaignDto(entity.getId(), entity.getCode(), entity.getName(), entity.getDescription(),
-                entity.getTasks()
-                        .stream()
-                        .map(t -> convertTaskToDto(t))
-                        .collect(Collectors.toSet()));
+            entity.getTasks()
+                .stream()
+                .map(t -> convertTaskToDto(t))
+                .collect(Collectors.toSet()));
     }
 
     protected Campaign convertToEntity(CampaignDto dto) {

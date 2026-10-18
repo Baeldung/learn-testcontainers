@@ -23,13 +23,13 @@ public class ExternalNotificationClient {
 
     public String notifyCampaignCreated(Campaign campaign) {
         String body = String.format(
-                "{\"code\":\"%s\",\"name\":\"%s\"}",
-                campaign.getCode(), campaign.getName());
+            "{\"code\":\"%s\",\"name\":\"%s\"}",
+            campaign.getCode(), campaign.getName());
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(baseUrl + "/notifications/campaigns"))
-                .header("Content-Type", "application/json")
-                .POST(HttpRequest.BodyPublishers.ofString(body))
-                .build();
+            .uri(URI.create(baseUrl + "/notifications/campaigns"))
+            .header("Content-Type", "application/json")
+            .POST(HttpRequest.BodyPublishers.ofString(body))
+            .build();
         try {
             HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
             JsonNode responseBody = objectMapper.readTree(response.body());

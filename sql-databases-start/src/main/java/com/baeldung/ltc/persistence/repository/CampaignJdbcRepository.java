@@ -37,8 +37,7 @@ public class CampaignJdbcRepository {
                 Campaign campaign = new Campaign(
                     rs.getString("code"),
                     rs.getString("name"),
-                    rs.getString("description")
-                );
+                    rs.getString("description"));
                 campaign.setId(rs.getLong("id"));
                 results.add(campaign);
             }
