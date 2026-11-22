@@ -6,7 +6,7 @@ public class TestLtcApp {
 
     public static void main(String[] args) {
         SpringApplication.from(LtcApp::main)
-          .with(TestcontainersConfiguration.class)
-          .run(args);
+            .with(TestcontainersConfiguration.class)
+            .run(args);
     }
 }
