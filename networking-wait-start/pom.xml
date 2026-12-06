@@ -13,7 +13,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.0.7</version>
+        <version>4.2.0</version>
         <relativePath /> <!-- lookup parent from repository -->
     </parent>
 
@@ -90,7 +90,7 @@
     <properties>
         <!-- non-dependencies -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <java.version>25</java.version>
+        <java.version>27</java.version>
         <!-- dependencies -->
         <testcontainers.version>2.0.5</testcontainers.version>
         <jedis.version>5.2.0</jedis.version>
