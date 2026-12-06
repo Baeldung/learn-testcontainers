@@ -33,7 +33,7 @@ public class ExternalNotificationClient {
         try {
             HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
             JsonNode responseBody = objectMapper.readTree(response.body());
-            return responseBody.get("notificationId").asText();
+            return responseBody.get("notificationId").asString();
         } catch (Exception e) {
             throw new RuntimeException("Failed to send notification for campaign: " + campaign.getCode(), e);
         }
